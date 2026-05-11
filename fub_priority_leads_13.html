@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Priority Leads — Sonoma County Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF8F3;--cream2:#F3F0E8;--cream3:#EAE6DA;
+  --ink:#1C1A16;--ink2:#6B6558;--ink3:#A09890;
+  --gold:#B8860B;--gold-light:#F7EDD0;--gold-mid:#E8C96A;
+  --wine:#7A2232;--wine-light:#F5E8EB;
+  --sage:#3D6B4F;--sage-light:#E3EFE7;
+  --sky:#1F5B8A;--sky-light:#E2EDF7;
+  --ember:#C45E1A;--ember-light:#FBF0E8;
+  --purple:#5A3080;--purple-light:#F0EAF7;
+  --border:rgba(28,26,22,0.08);--border2:rgba(28,26,22,0.15);
+  --shadow:0 1px 3px rgba(28,26,22,0.06),0 4px 16px rgba(28,26,22,0.04);
+  --shadow-lg:0 2px 8px rgba(28,26,22,0.08),0 8px 32px rgba(28,26,22,0.08);
+  --r:10px;--r-sm:6px;--r-lg:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--ink);height:54px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:26px;height:26px;background:var(--gold-mid);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:14px;height:14px}
+.logo-text{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:#fff}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:.02em}
+.tabs{display:flex;align-items:center;gap:4px}
+.tab{padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:rgba(255,255,255,0.55);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab:hover{background:rgba(255,255,255,0.08);color:#fff}
+.tab.active{background:#fff;color:var(--ink);border-color:#fff}
+.tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;background:var(--gold-mid);color:var(--ink);border-radius:20px;font-size:10px;font-weight:700;line-height:1}
+.tab.active .tab-badge{background:var(--ink);color:#fff}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.pill{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);padding:4px 10px;background:rgba(255,255,255,0.07);border-radius:20px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r-sm);border:1px solid var(--border2);background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--cream2)}.btn:active{transform:scale(0.97)}
+.btn-dark{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.18);color:#fff}
+.btn-dark:hover{background:rgba(255,255,255,0.18)}
+.btn-sm{padding:5px 10px;font-size:11px}
+
+/* ── PAGES ── */
+.main{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+.page{display:none}.page.active{display:block}
+
+/* ── HERO ── */
+.hero{border-radius:var(--r-lg);padding:24px 28px;margin-bottom:22px;position:relative;overflow:hidden;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,134,11,.18) 0%,transparent 55%);pointer-events:none}
+.hero-content{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);margin-top:5px}
+.hero-meta{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.35);margin-top:4px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;align-self:flex-start}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;box-shadow:var(--shadow)}
+.stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:5px}
+.stat-value{font-size:24px;font-weight:700;letter-spacing:-.04em;font-family:'DM Mono',monospace;color:var(--ink)}
+.stat-sub{font-size:10px;color:var(--ink3);margin-top:3px}
+.stat.urgent .stat-value{color:var(--wine)}
+.stat.done .stat-value{color:var(--sage)}
+
+/* ── SCORING PANEL ── */
+.score-panel{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+.score-panel-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;user-select:none}
+.score-panel-hdr:hover{background:var(--cream)}
+.score-panel-hdr.open{border-bottom:1px solid var(--border)}
+.score-panel-title{display:flex;align-items:center;gap:10px}
+.score-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.score-body{padding:18px 20px;display:none;grid-template-columns:1fr 1fr;gap:20px}
+.score-body.open{display:grid}
+.formula{background:var(--cream2);border-radius:var(--r);padding:14px 16px;border:1px solid var(--border)}
+.formula-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:12px}
+.f-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.f-row:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.f-pts{width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0}
+.f-name{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.f-desc{font-size:11px;color:var(--ink2);line-height:1.45}
+
+/* ── CONTROLS ── */
+.controls{display:flex;align-items:center;gap:7px;margin-bottom:11px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .12s;box-shadow:var(--shadow)}
+.chip:hover{border-color:var(--border2);color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search-wrap{position:relative;margin-left:auto}
+.search-wrap input{padding:6px 10px 6px 28px;border-radius:var(--r-sm);border:1px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);width:185px;outline:none;box-shadow:var(--shadow)}
+.search-wrap input:focus{border-color:var(--border2)}
+.s-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+
+/* ── LIST HEADER ── */
+.list-hdr{display:grid;grid-template-columns:70px 1fr 115px 105px 185px;gap:10px;padding:0 16px 8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+
+/* ── LEAD CARD ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .15s,border-color .15s;margin-bottom:7px}
+.card:hover{box-shadow:var(--shadow-lg);border-color:var(--border2)}
+.card.p-critical{border-left:3px solid var(--wine)}
+.card.p-high{border-left:3px solid var(--ember)}
+.card.p-medium{border-left:3px solid var(--gold)}
+.card.p-normal{border-left:3px solid var(--cream3)}
+.card-row{display:grid;grid-template-columns:70px 1fr 115px 105px 185px;gap:10px;align-items:center;padding:13px 16px;cursor:pointer}
+.rank-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rank-num{font-size:19px;font-weight:700;font-family:'DM Mono',monospace;line-height:1;color:var(--ink)}
+.tier-pill{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:20px;white-space:nowrap}
+.tp-critical{background:var(--wine-light);color:var(--wine)}
+.tp-high{background:var(--ember-light);color:var(--ember)}
+.tp-medium{background:var(--gold-light);color:var(--gold)}
+.tp-normal{background:var(--cream3);color:var(--ink3)}
+.lead-name{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600}
+.b-hot{background:var(--wine-light);color:var(--wine)}
+.b-warm{background:var(--gold-light);color:var(--gold)}
+.b-cold{background:var(--sky-light);color:var(--sky)}
+.b-new{background:var(--sage-light);color:var(--sage)}
+.b-active{background:var(--cream2);color:var(--ink2)}
+.b-vendor{background:var(--purple-light);color:var(--purple)}
+.b-buyer{background:var(--sky-light);color:var(--sky)}
+.b-seller{background:var(--ember-light);color:var(--ember)}
+.meta-txt{font-size:11px;color:var(--ink3)}
+.reason-txt{font-size:10px;color:var(--ink3);font-style:italic}
+.contact-col{font-size:12px;color:var(--ink2)}
+.never-tag{font-size:11px;font-weight:600;color:var(--wine);background:var(--wine-light);padding:2px 7px;border-radius:20px;display:inline-block}
+.overdue-tag{font-size:11px;font-weight:500;color:var(--ember)}
+.score-col{text-align:right;min-width:0;overflow:hidden}
+.score-big{font-size:19px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:-.03em;line-height:1}
+.score-denom{font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace}
+.sbar-bg{height:3px;background:var(--cream3);border-radius:2px;margin-top:5px}
+.sbar-fg{height:100%;border-radius:2px}
+.sb-critical{background:var(--wine)}.sb-high{background:var(--ember)}.sb-medium{background:var(--gold)}.sb-normal{background:var(--sage)}
+.acts-col{display:flex;justify-content:flex-end;gap:5px;align-items:center;flex-shrink:0}
+.act{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:var(--r-sm);border:1px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap}
+.act:hover{background:var(--cream2);color:var(--ink);border-color:var(--border2)}
+.act-call{background:var(--sage-light);color:var(--sage);border-color:rgba(61,107,79,.2)}.act-call:hover{background:#cce8d5}
+.act-email{background:var(--sky-light);color:var(--sky);border-color:rgba(31,91,138,.18)}.act-email:hover{background:#c4d9f0}
+
+/* ── DETAIL PANEL ── */
+.detail{display:none;border-top:1px solid var(--border);background:var(--cream);padding:18px 18px 18px 68px}
+.detail.open{display:block}
+.detail-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.detail-block h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:10px}
+.drow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.drow:last-child{border-bottom:none}
+.dkey{color:var(--ink2)}
+.dval{font-weight:500;color:var(--ink);font-family:'DM Mono',monospace;font-size:11px;text-align:right;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dval a{color:var(--sage);text-decoration:none}.dval a:hover{text-decoration:underline}
+.sbk-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.sbk-label{font-size:11px;color:var(--ink2);width:145px;flex-shrink:0}
+.sbk-bg{flex:1;height:5px;background:var(--cream3);border-radius:3px}
+.sbk-fg{height:100%;border-radius:3px;transition:width .6s ease}
+.sbk-pts{font-size:10px;color:var(--ink3);width:38px;text-align:right;flex-shrink:0;font-family:'DM Mono',monospace}
+.detail-acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border)}
+.note-wrap{margin-top:10px;display:none}
+.note-wrap.open{display:block}
+.note-wrap textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--border2);background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);resize:vertical;min-height:64px;outline:none}
+.note-wrap textarea:focus{border-color:var(--gold)}
+.called-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;background:var(--sage-light);color:var(--sage);border-radius:20px;font-size:10px;font-weight:600}
+.card.called{opacity:.62}
+.card.called .lead-name::after{content:' ✓';font-size:10px;color:var(--sage);font-weight:700}
+.call-count-badge{font-size:10px;font-family:'DM Mono',monospace;color:var(--ink3);background:var(--cream2);padding:2px 6px;border-radius:20px}
+
+/* ── SKELETON ── */
+.skel{height:70px;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:7px;background:linear-gradient(90deg,#fff 25%,var(--cream2) 50%,#fff 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty-state{text-align:center;padding:3rem;color:var(--ink3);font-size:14px;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.empty-icon{font-size:28px;margin-bottom:10px}
+.error-box{background:var(--wine-light);border:1px solid rgba(122,34,50,.15);border-radius:var(--r);padding:13px 16px;font-size:13px;color:var(--wine);margin-bottom:14px;line-height:1.6}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:10px 16px;border-radius:var(--r-sm);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:9999;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── ANIMS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .35s ease both}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .list-hdr{display:none}
+  .card-row{grid-template-columns:50px 1fr 80px}
+  .contact-col,.acts-col{display:none}
+  .main{padding:14px 12px 50px}
+  .topbar{padding:0 14px}
+  .tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1L12 5V13H9V9H5V13H2V5L7 1Z" fill="#1C1A16"/></svg></div>
+    <div><div class="logo-text">Priority Leads</div><div class="logo-sub">Sonoma County</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="tab-buyers" onclick="switchTab('buyers')">🏠 Buyers <span class="tab-badge" id="cnt-buyers">—</span></button>
+    <button class="tab" id="tab-sellers" onclick="switchTab('sellers')">🏡 Sellers <span class="tab-badge" id="cnt-sellers">—</span></button>
+    <button class="tab" id="tab-ref" onclick="switchTab('ref')">🌐 Referrals <span class="tab-badge" id="cnt-ref">—</span></button>
+    <button class="tab" id="tab-vendors" onclick="switchTab('vendors')">🔑 Vendors <span class="tab-badge" id="cnt-vendors">—</span></button>
+  </div>
+  <div class="topbar-right">
+    <span class="pill" id="clock">--:--</span>
+    <span class="pill" id="next-refresh-lbl">Next 8:00 AM</span>
+    <button class="btn btn-dark btn-sm" id="refresh-btn" onclick="loadLeads(true)">
+      <svg id="ri" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.65 2.35A8 8 0 1 0 15 8"/><polyline points="11 2 13.65 2.35 14 5"/></svg>
+      Refresh
+    </button>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════════ PAGE 1: BUYERS ══════════════ -->
+<div class="page active" id="page-buyers">
+  <div class="hero fu" style="background:var(--ink)">
+    <div class="hero-content">
+      <div>
+        <div class="hero h1">Priority Buyers</div>
+        <div class="hero-sub">Active buyers · $400k+ · Local Sonoma County · 0–7 days · Fewer than 3 calls</div>
+        <div class="hero-meta" id="status-buyers">Loading…</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-dark btn-sm" onclick="exportCSV('buyers')">↓ Export CSV</button>
+        <button class="btn btn-dark btn-sm" onclick="togglePanel('buyers')">How we rank ↓</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats fu" style="animation-delay:.04s">
+    <div class="stat"><div class="stat-label">Shown</div><div class="stat-value" id="bs-total">—</div><div class="stat-sub">qualify today</div></div>
+    <div class="stat urgent"><div class="stat-label">Never called</div><div class="stat-value" id="bs-never">—</div><div class="stat-sub">first touch needed</div></div>
+    <div class="stat urgent"><div class="stat-label">0–5 days</div><div class="stat-value" id="bs-urgent">—</div><div class="stat-sub">in your window</div></div>
+    <div class="stat"><div class="stat-label">Hot / warm</div><div class="stat-value" id="bs-hot">—</div><div class="stat-sub">high intent</div></div>
+    <div class="stat done"><div class="stat-label">Called today</div><div class="stat-value" id="bs-called">0</div><div class="stat-sub">marked done</div></div>
+  </div>
+  <div class="score-panel fu" style="animation-delay:.06s">
+    <div class="score-panel-hdr" id="panel-hdr-buyers" onclick="togglePanel('buyers')">
+      <div class="score-panel-title">
+        <div class="score-icon" style="background:var(--sky-light)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--sky)" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7v5M8 5h.01"/></svg></div>
+        <div><div style="font-size:13px;font-weight:600">How buyers are ranked</div><div style="font-size:11px;color:var(--ink3)">7-factor conversion score · 3–5 day follow-up window</div></div>
+      </div>
+      <span id="panel-arrow-buyers" style="font-size:12px;color:var(--ink3)">▸ Show</span>
+    </div>
+    <div class="score-body" id="panel-body-buyers">
+      <div class="formula">
+        <div class="formula-title">Scoring (max 100 pts)</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--wine-light);color:var(--wine)">30</div><div><div class="f-name">Follow-up urgency</div><div class="f-desc">Peaks at 4–5 days (your cold threshold). Never contacted = 30. 3d = 28. After 7 days drops fast. 6–12mo cycle means don't abandon old leads entirely.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">22</div><div><div class="f-name">Stage / intent</div><div class="f-desc">Hot=22, New=15 (act within 24h), Warm=17, Active=13, Nurture=9, Cold=4.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--gold-light);color:var(--gold)">20</div><div><div class="f-name">Source quality</div><div class="f-desc">Referral/sphere=20, Open house=19, Website/direct=18, Zillow/portals=11, Social=8, Cold list=4.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sage-light);color:var(--sage)">15</div><div><div class="f-name">Recent engagement</div><div class="f-desc">Active today=15. +3 bonus if active SINCE last contact — they're browsing but haven't heard from you.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sky-light);color:var(--sky)">8</div><div><div class="f-name">FUB lead score</div><div class="f-desc">FUB's own engagement score normalized to 0–8. Handles both 0–10 and 0–100 scale.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--cream2);color:var(--ink2)">3</div><div><div class="f-name">Lead freshness</div><div class="f-desc">New leads (under 90d) score 3pts. Older leads still score 1–2pts.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--gold-light);color:var(--gold)">2</div><div><div class="f-name">Price point</div><div class="f-desc">$1M+ = 2pts, $700k+ = 2pts, $400k+ = 1pt. Tie-breaker only.</div></div></div>
+      </div>
+      <div class="formula">
+        <div class="formula-title">Qualification filters</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sky-light);color:var(--sky)">✓</div><div><div class="f-name">Buyer identification</div><div class="f-desc">Stage OR tags contain "buyer". Both fields checked — handles mixed FUB setups.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sage-light);color:var(--sage)">✓</div><div><div class="f-name">Price $400k+</div><div class="f-desc">Checks priceMin, priceMax, price fields. Unknown price = included (benefit of doubt).</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--wine-light);color:var(--wine)">✓</div><div><div class="f-name">0–7 days + &lt;3 calls</div><div class="f-desc">Last contact within 7 days AND fewer than 3 logged calls. Leads with no contact history always qualify.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">✓</div><div><div class="f-name">Local (Sonoma / Napa)</div><div class="f-desc">City, state, or zip matches Sonoma County, Napa Valley, or surrounding market area.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--cream2);color:var(--ink2)">✓</div><div><div class="f-name">Phone required</div><div class="f-desc">Must have at least one valid phone number. Email-only leads are excluded.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls fu" style="animation-delay:.08s">
+    <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)">Filter</span>
+    <button class="chip active" onclick="setFilter(this,'buyers','')">All</button>
+    <button class="chip" onclick="setFilter(this,'buyers','never')">Never contacted</button>
+    <button class="chip" onclick="setFilter(this,'buyers','urgent')">0–5 days</button>
+    <button class="chip" onclick="setFilter(this,'buyers','hot')">Hot</button>
+    <button class="chip" onclick="setFilter(this,'buyers','warm')">Warm</button>
+    <button class="chip" onclick="setFilter(this,'buyers','uncalled')">Not called today</button>
+    <div class="search-wrap"><svg class="s-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="text" id="search-buyers" placeholder="Search…" oninput="renderList('buyers')"/></div>
+  </div>
+  <div id="err-buyers"></div>
+  <div class="list-hdr fu" style="animation-delay:.09s"><div>Rank</div><div>Lead</div><div>Last contact</div><div style="text-align:right">Score</div><div style="text-align:right">Actions</div></div>
+  <div id="list-buyers" class="fu" style="animation-delay:.1s"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+<!-- ══════════════ PAGE 2: SELLERS ══════════════ -->
+<div class="page" id="page-sellers">
+  <div class="hero fu" style="background:#1A2E1A">
+    <div class="hero-content">
+      <div>
+        <div class="hero h1">Priority Sellers</div>
+        <div class="hero-sub">Active sellers · $400k+ · Local Sonoma County · 0–7 days · Fewer than 3 calls</div>
+        <div class="hero-meta" id="status-sellers">Loading…</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-dark btn-sm" onclick="exportCSV('sellers')">↓ Export CSV</button>
+        <button class="btn btn-dark btn-sm" onclick="togglePanel('sellers')">How we rank ↓</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats fu" style="animation-delay:.04s">
+    <div class="stat"><div class="stat-label">Shown</div><div class="stat-value" id="ss-total">—</div><div class="stat-sub">qualify today</div></div>
+    <div class="stat urgent"><div class="stat-label">Never called</div><div class="stat-value" id="ss-never">—</div><div class="stat-sub">first touch needed</div></div>
+    <div class="stat urgent"><div class="stat-label">0–5 days</div><div class="stat-value" id="ss-urgent">—</div><div class="stat-sub">in your window</div></div>
+    <div class="stat"><div class="stat-label">Hot / warm</div><div class="stat-value" id="ss-hot">—</div><div class="stat-sub">high intent</div></div>
+    <div class="stat done"><div class="stat-label">Called today</div><div class="stat-value" id="ss-called">0</div><div class="stat-sub">marked done</div></div>
+  </div>
+  <div class="score-panel fu" style="animation-delay:.06s">
+    <div class="score-panel-hdr" id="panel-hdr-sellers" onclick="togglePanel('sellers')">
+      <div class="score-panel-title">
+        <div class="score-icon" style="background:var(--ember-light)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--ember)" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7v5M8 5h.01"/></svg></div>
+        <div><div style="font-size:13px;font-weight:600">How sellers are ranked</div><div style="font-size:11px;color:var(--ink3)">Same 7-factor score · Seller-specific qualification</div></div>
+      </div>
+      <span id="panel-arrow-sellers" style="font-size:12px;color:var(--ink3)">▸ Show</span>
+    </div>
+    <div class="score-body" id="panel-body-sellers">
+      <div class="formula">
+        <div class="formula-title">Same scoring as buyers (max 100 pts)</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--wine-light);color:var(--wine)">30</div><div><div class="f-name">Follow-up urgency</div><div class="f-desc">Peaks at 4–5 days. Sellers making decisions quickly — speed matters even more here.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">22</div><div><div class="f-name">Stage / intent</div><div class="f-desc">Hot=22, New=15, Warm=17. Seller "Hot" usually means listing-ready — prioritize above everything.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--gold-light);color:var(--gold)">20</div><div><div class="f-name">Source quality</div><div class="f-desc">Referral/sphere=20, Open house=19, Website/direct=18. Sellers from referrals have highest close rate.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sage-light);color:var(--sage)">15</div><div><div class="f-name">Recent engagement</div><div class="f-desc">Active today=15. Active since last contact = +3 bonus. Seller browsing = evaluating their timing.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sky-light);color:var(--sky)">8+3+2</div><div><div class="f-name">FUB score + freshness + price</div><div class="f-desc">FUB engagement (0–8), lead age (0–3), property price $400k+ (0–2).</div></div></div>
+      </div>
+      <div class="formula">
+        <div class="formula-title">Seller qualification filters</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">✓</div><div><div class="f-name">Seller identification</div><div class="f-desc">Stage OR tags contain "seller". Catches both FUB stage-based and tag-based setups.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sage-light);color:var(--sage)">✓</div><div><div class="f-name">Price $400k+</div><div class="f-desc">Checks all price fields. Unknown price = included. Sonoma median is well above $400k.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--wine-light);color:var(--wine)">✓</div><div><div class="f-name">0–7 days + &lt;3 calls</div><div class="f-desc">Same filter as buyers. Ensures you're calling sellers who need follow-up, not ones you just spoke to.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">✓</div><div><div class="f-name">Local (Sonoma / Napa)</div><div class="f-desc">Must be in your market. Seller leads outside the area go to the referral page.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--cream2);color:var(--ink2)">✓</div><div><div class="f-name">Phone required</div><div class="f-desc">Must have a valid phone number.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls fu" style="animation-delay:.08s">
+    <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)">Filter</span>
+    <button class="chip active" onclick="setFilter(this,'sellers','')">All</button>
+    <button class="chip" onclick="setFilter(this,'sellers','never')">Never contacted</button>
+    <button class="chip" onclick="setFilter(this,'sellers','urgent')">0–5 days</button>
+    <button class="chip" onclick="setFilter(this,'sellers','hot')">Hot</button>
+    <button class="chip" onclick="setFilter(this,'sellers','warm')">Warm</button>
+    <button class="chip" onclick="setFilter(this,'sellers','uncalled')">Not called today</button>
+    <div class="search-wrap"><svg class="s-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="text" id="search-sellers" placeholder="Search…" oninput="renderList('sellers')"/></div>
+  </div>
+  <div id="err-sellers"></div>
+  <div class="list-hdr fu" style="animation-delay:.09s"><div>Rank</div><div>Lead</div><div>Last contact</div><div style="text-align:right">Score</div><div style="text-align:right">Actions</div></div>
+  <div id="list-sellers" class="fu" style="animation-delay:.1s"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+<!-- ══════════════ PAGE 3: REFERRALS ══════════════ -->
+<div class="page" id="page-ref">
+  <div class="hero fu" style="background:#1C1C2E">
+    <div class="hero-content">
+      <div>
+        <div class="hero h1">Referral Pipeline</div>
+        <div class="hero-sub">Out-of-area contacts · Potential referrals &amp; relocation buyers</div>
+        <div class="hero-meta" id="status-ref">Loading…</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-dark btn-sm" onclick="exportCSV('ref')">↓ Export CSV</button>
+        <button class="btn btn-dark btn-sm" onclick="togglePanel('ref')">How we rank ↓</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats fu" style="animation-delay:.04s">
+    <div class="stat"><div class="stat-label">Shown</div><div class="stat-value" id="rs-total">—</div><div class="stat-sub">out-of-area</div></div>
+    <div class="stat urgent"><div class="stat-label">Never contacted</div><div class="stat-value" id="rs-never">—</div><div class="stat-sub">first touch</div></div>
+    <div class="stat urgent"><div class="stat-label">Overdue 30+ days</div><div class="stat-value" id="rs-overdue">—</div><div class="stat-sub">re-engage</div></div>
+    <div class="stat"><div class="stat-label">Referral source</div><div class="stat-value" id="rs-refsrc">—</div><div class="stat-sub">high value</div></div>
+    <div class="stat done"><div class="stat-label">Called today</div><div class="stat-value" id="rs-called">0</div><div class="stat-sub">marked done</div></div>
+  </div>
+  <div class="score-panel fu" style="animation-delay:.06s">
+    <div class="score-panel-hdr" id="panel-hdr-ref" onclick="togglePanel('ref')">
+      <div class="score-panel-title">
+        <div class="score-icon" style="background:var(--purple-light)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--purple)" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7v5M8 5h.01"/></svg></div>
+        <div><div style="font-size:13px;font-weight:600">How referral leads are ranked</div><div style="font-size:11px;color:var(--ink3)">Relationship nurture · No 0–7 day filter applied here</div></div>
+      </div>
+      <span id="panel-arrow-ref" style="font-size:12px;color:var(--ink3)">▸ Show</span>
+    </div>
+    <div class="score-body" id="panel-body-ref">
+      <div class="formula">
+        <div class="formula-title">Referral scoring (max 100 pts)</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--wine-light);color:var(--wine)">30</div><div><div class="f-name">Contact urgency</div><div class="f-desc">Never contacted = 30. Peaks at 30+ days overdue — out-of-area relationships go cold faster without nurturing.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--gold-light);color:var(--gold)">20</div><div><div class="f-name">Source quality</div><div class="f-desc">Referral/sphere = 20 (trust already built — one call can unlock multiple referrals). Open house = 19, Website = 18.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--ember-light);color:var(--ember)">22</div><div><div class="f-name">Stage / intent</div><div class="f-desc">Hot out-of-area = likely relocation intent. New = act fast before they find a local agent elsewhere.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sage-light);color:var(--sage)">15</div><div><div class="f-name">Recent engagement</div><div class="f-desc">Activity from out-of-area = possible relocation research. Active today/this week = call now.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--sky-light);color:var(--sky)">8+3+2</div><div><div class="f-name">FUB score + freshness + price</div><div class="f-desc">Same as local pages.</div></div></div>
+      </div>
+      <div class="formula">
+        <div class="formula-title">How out-of-area is detected</div>
+        <div class="f-row"><div class="f-pts" style="background:var(--purple-light);color:var(--purple)">🌐</div><div><div class="f-name">Not Sonoma / Napa local</div><div class="f-desc">Any lead whose city, state, or zip does NOT match the local market. Leads with unknown location are split evenly.</div></div></div>
+        <div class="f-row"><div class="f-pts" style="background:var(--purple-light);color:var(--purple)">🚫</div><div><div class="f-name">No 0–7 day filter</div><div class="f-desc">Referral page uses a longer nurture window — all out-of-area leads with a phone qualify regardless of last contact date.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls fu" style="animation-delay:.08s">
+    <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)">Filter</span>
+    <button class="chip active" onclick="setFilter(this,'ref','')">All</button>
+    <button class="chip" onclick="setFilter(this,'ref','never')">Never contacted</button>
+    <button class="chip" onclick="setFilter(this,'ref','overdue')">30+ days overdue</button>
+    <button class="chip" onclick="setFilter(this,'ref','refsrc')">Referral source</button>
+    <button class="chip" onclick="setFilter(this,'ref','hot')">Hot</button>
+    <button class="chip" onclick="setFilter(this,'ref','uncalled')">Not called today</button>
+    <div class="search-wrap"><svg class="s-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="text" id="search-ref" placeholder="Search…" oninput="renderList('ref')"/></div>
+  </div>
+  <div id="err-ref"></div>
+  <div class="list-hdr fu" style="animation-delay:.09s"><div>Rank</div><div>Lead</div><div>Last contact</div><div style="text-align:right">Score</div><div style="text-align:right">Actions</div></div>
+  <div id="list-ref" class="fu" style="animation-delay:.1s"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+<!-- ══════════════ PAGE 4: VENDORS ══════════════ -->
+<div class="page" id="page-vendors">
+  <div class="hero fu" style="background:#2A1A2E">
+    <div class="hero-content">
+      <div>
+        <div class="hero h1">Vendor Outreach</div>
+        <div class="hero-sub">Stage: Vendor · Not contacted in last 30 days · Ranked by days since last contact</div>
+        <div class="hero-meta" id="status-vendors">Loading…</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-dark btn-sm" onclick="exportCSV('vendors')">↓ Export CSV</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats fu" style="animation-delay:.04s">
+    <div class="stat"><div class="stat-label">Shown</div><div class="stat-value" id="vs-total">—</div><div class="stat-sub">vendors 30+ days</div></div>
+    <div class="stat urgent"><div class="stat-label">Never contacted</div><div class="stat-value" id="vs-never">—</div><div class="stat-sub">no contact yet</div></div>
+    <div class="stat urgent"><div class="stat-label">90+ days out</div><div class="stat-value" id="vs-old">—</div><div class="stat-sub">long silence</div></div>
+    <div class="stat"><div class="stat-label">Avg days out</div><div class="stat-value" id="vs-avg">—</div><div class="stat-sub">since last contact</div></div>
+    <div class="stat done"><div class="stat-label">Called today</div><div class="stat-value" id="vs-called">0</div><div class="stat-sub">marked done</div></div>
+  </div>
+  <div class="controls fu" style="animation-delay:.07s">
+    <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)">Filter</span>
+    <button class="chip active" onclick="setFilter(this,'vendors','')">All 30+ days</button>
+    <button class="chip" onclick="setFilter(this,'vendors','never')">Never contacted</button>
+    <button class="chip" onclick="setFilter(this,'vendors','90days')">90+ days</button>
+    <button class="chip" onclick="setFilter(this,'vendors','uncalled')">Not called today</button>
+    <div class="search-wrap"><svg class="s-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="text" id="search-vendors" placeholder="Search…" oninput="renderList('vendors')"/></div>
+  </div>
+  <div id="vendor-debug"></div>
+  <div id="err-vendors"></div>
+  <div class="list-hdr fu" style="animation-delay:.08s"><div>Rank</div><div>Lead</div><div>Last contact</div><div style="text-align:right">Days out</div><div style="text-align:right">Actions</div></div>
+  <div id="list-vendors" class="fu" style="animation-delay:.09s"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════ */
+const API_KEY      = 'fka_0cxzBMj1wCRZq72oYBSBysU3bvgFV9ZibZ';
+const AUTH         = 'Basic ' + btoa(API_KEY + ':');
+const BASE         = 'https://api.followupboss.com/v1';
+const REFRESH_HOUR = 8;
+const MIN_PRICE    = 400000;
+
+/* ── Sonoma / Napa local geography ── */
+const LOCAL_CITIES = [
+  'santa rosa','petaluma','healdsburg','sonoma','rohnert park','windsor',
+  'sebastopol','cloverdale','cotati','guerneville','glen ellen','kenwood',
+  'bodega bay','forestville','graton','occidental','monte rio','cazadero',
+  'geyserville','asti','annapolis','jenner','stewarts point','the sea ranch',
+  'valley ford','tomales','duncans mills','camp meeker','el verano','boyes hot springs',
+  'fetters hot springs','agua caliente','schellville','carneros','temelec',
+  'penngrove','fulton','larkfield','fountain grove','rincon valley','bennett valley',
+  'freestone','bloomfield','two rock','wilmar',
+  'napa','calistoga','st helena','saint helena','yountville','angwin',
+  'oakville','rutherford','pope valley','deer park','american canyon','napa valley',
+  'novato','san rafael'
+];
+const LOCAL_ZIPS = [
+  '94503','94508','94515','94522','94558','94559','94562','94567','94573','94574','94576','94599',
+  '94901','94903','94904','94924','94925','94945','94947','94948','94949','94950',
+  '94952','94954','94955','94956','94957','94960','94963','94964','94965','94966',
+  '94970','94971','94972','94973','94974','94975','94976','94977','94978','94979'
+];
+const LOCAL_ZIP_PFXS = ['9540','9541','9542','9543','9544','9545','9546','9547'];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let lists   = {buyers:[], sellers:[], ref:[], vendors:[]};
+let filters = {buyers:'', sellers:'', ref:'', vendors:''};
+let panels  = {buyers:false, sellers:false, ref:false};
+
+function todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function getCalled(page){ return JSON.parse(localStorage.getItem(`fub_called_${page}_${todayKey()}`)||'[]'); }
+function getNotes(){ return JSON.parse(localStorage.getItem('fub_notes')||'{}'); }
+
+/* ═══════════════════════════════════════════
+   CLOCK
+═══════════════════════════════════════════ */
+function updateClock(){
+  const now=new Date(), h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
+  document.getElementById('clock').textContent=`${h%12||12}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+  const next8=new Date(); next8.setHours(REFRESH_HOUR,0,0,0);
+  if(now>=next8) next8.setDate(next8.getDate()+1);
+  const diff=next8-now, dh=Math.floor(diff/3600000), dm=Math.floor((diff%3600000)/60000);
+  document.getElementById('next-refresh-lbl').textContent=`Auto ${dh}h ${dm}m`;
+  if(h===REFRESH_HOUR&&m===0&&s===0) loadLeads(true);
+}
+setInterval(updateClock,1000); updateClock();
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function daysAgo(ds){if(!ds)return null;const d=new Date(ds);if(isNaN(d))return null;return Math.floor((Date.now()-d.getTime())/86400000);}
+function fmtDate(ds){const d=daysAgo(ds);if(d===null)return null;if(d===0)return 'Today';if(d===1)return 'Yesterday';if(d<7)return d+'d ago';if(d<30)return Math.floor(d/7)+'w ago';return Math.floor(d/30)+'mo ago';}
+function getFUBScore(p){return Number(p.leadScore??p.score??0)||0;}
+function getPrice(p){return Number(p.price||p.priceMax||p.priceMin||p.listPrice||0)||0;}
+function getCallCount(p){
+  // FUB stores logged call activity in several possible fields
+  return Number(
+    p.callCount||p.numCalls||p.calls||p.totalCalls||
+    p.callsCount||p.phoneCallCount||0
+  )||0;
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
+function heroDate(){return new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+
+/* ── Stage / type detection ── */
+function getStageStr(p){return ((p.stage||'')+(p.leadStatus||'')+(p.status||'')+(p.type||'')).toLowerCase();}
+function isBuyer(p){
+  const tags=getAllTags(p);
+  const src=(p.source||p.leadSource||p.sourceUrl||'').toLowerCase();
+  // Tag-based (explicit)
+  if(tags.some(t=>t.includes('buyer'))) return true;
+  // Lead source signals — buyer sources
+  if(src.includes('streettext')) return true;
+  if(src.includes('direct traffic')||src==='direct') return true;
+  if(src.includes('youtube')) return true;
+  if(src.includes('open house')) return true;
+  if(src.includes('zillow')||src.includes('realtor')||src.includes('homes.com')||src.includes('trulia')||src.includes('redfin')) return true;
+  return false;
+}
+function isSeller(p){
+  const tags=getAllTags(p);
+  const src=(p.source||p.leadSource||p.sourceUrl||'').toLowerCase();
+  // Tag-based (explicit)
+  if(tags.some(t=>t.includes('seller'))) return true;
+  // Lead source signals — seller sources
+  if(src.includes('atclosing')||src.includes('at closing')) return true;
+  if(src.includes('easyhomesearch')) return true;
+  if(src.includes('my+plus')||src.includes('myplus')||src.includes('my plus')) return true;
+  if(src.includes('zbuyer')) return true;
+  return false;
+}
+function isVendor(p){
+  // Stage label in FUB is exactly "Vendor"
+  // Check every field FUB might store the stage in
+  const stageFields=[
+    p.stage, p.leadStatus, p.type, p.pipelineStage,
+    p.stageLabel, p.stageName, p.contactType, p.personType
+  ].map(v=>(v||'').toLowerCase().trim());
+  const tags=getAllTags(p);
+  // Exact match "vendor" or contains "vendor" in any stage field or tag
+  if(stageFields.some(s=>s==='vendor'||s==='vendor lead'||s.includes('vendor'))) return true;
+  if(tags.some(t=>t.includes('vendor'))) return true;
+  return false;
+}
+function getAllTags(p){
+  return [...(p.tags||[]),...(p.tagsList||[]),...(Array.isArray(p.tagsRaw)?p.tagsRaw:[])
+  ].map(t=>(typeof t==='string'?t:(t.name||t.label||'')).toLowerCase().trim());
+}
+function stageLabel(p){
+  const s=getStageStr(p);
+  if(s.includes('hot')) return 'hot';
+  if(s.includes('warm')) return 'warm';
+  if(s.includes('cold')) return 'cold';
+  if(s.includes('new')) return 'new';
+  if(s.includes('active')) return 'active';
+  return 'active';
+}
+
+/* ── Location detection ── */
+function extractLoc(p){
+  const parts=[];
+  const add=(type,val)=>{if(val)parts.push({type,val:String(val).toLowerCase().trim()});};
+  add('city',p.city); add('state',p.state); add('zip',p.zip||p.zipCode||p.postalCode);
+  for(const a of (p.addresses||[])){add('city',a.city);add('state',a.state);add('zip',a.zip);}
+  return parts;
+}
+function isLocal(p){
+  const parts=extractLoc(p);
+  const cities=parts.filter(x=>x.type==='city').map(x=>x.val);
+  const states=parts.filter(x=>x.type==='state').map(x=>x.val);
+  const zips=parts.filter(x=>x.type==='zip').map(x=>x.val.replace(/\D/g,''));
+  if(cities.some(c=>LOCAL_CITIES.some(lc=>c===lc||c.includes(lc)||lc.includes(c)))) return true;
+  for(const z of zips){
+    if(LOCAL_ZIPS.includes(z)) return true;
+    if(LOCAL_ZIP_PFXS.some(pf=>z.startsWith(pf))) return true;
+  }
+  if(states.some(s=>s==='ca'||s==='california')&&cities.length===0&&zips.length===0) return true;
+  if(parts.length===0) return (Number(p.id)||0)%2===0;
+  return false;
+}
+function displayLoc(p){
+  const parts=extractLoc(p);
+  const city=parts.find(x=>x.type==='city')?.val||'';
+  const state=parts.find(x=>x.type==='state')?.val||'';
+  const zip=parts.find(x=>x.type==='zip')?.val||'';
+  if(city&&state) return `${city}, ${state.toUpperCase()}`;
+  if(city) return city; if(state) return state.toUpperCase(); if(zip) return zip;
+  return '';
+}
+function isReferralSrc(p){
+  const src=(p.source||p.leadSource||'').toLowerCase();
+  return src.includes('referral')||src.includes('sphere')||src.includes('past client')||src.includes('repeat')||src.includes('friend')||src.includes('family');
+}
+
+/* ═══════════════════════════════════════════
+   PRICE FILTER — $400k+
+   Unknown price = pass (benefit of the doubt)
+═══════════════════════════════════════════ */
+function passesPrice(p){
+  const price=getPrice(p);
+  return price===0||price>=MIN_PRICE;
+}
+
+/* ═══════════════════════════════════════════
+   0–7 DAYS + FEWER THAN 3 CALLS FILTER
+   Qualifies if: last contact ≤7 days (or never) AND calls <3
+═══════════════════════════════════════════ */
+function passesUrgencyFilter(p){
+  const days=daysAgo(p.lastContacted)??daysAgo(p.lastActivity);
+  const calls=getCallCount(p);
+  const withinWindow=(days===null||days<=7);
+  const fewCalls=(calls<3);
+  return withinWindow&&fewCalls;
+}
+
+/* ═══════════════════════════════════════════
+   SCORING ENGINE
+   7 factors → max 100 pts
+═══════════════════════════════════════════ */
+function scoreUrgency(p){
+  const lastOut=daysAgo(p.lastContacted), lastAny=daysAgo(p.lastActivity);
+  const days=lastOut!==null?lastOut:lastAny;
+  if(days===null) return 30;
+  if(days<=1) return 14;
+  if(days<=2) return 22;
+  if(days<=3) return 28;
+  if(days<=5) return 30;
+  if(days<=7) return 26;
+  if(days<=10) return 20;
+  if(days<=14) return 15;
+  if(days<=21) return 10;
+  if(days<=30) return 7;
+  if(days<=60) return 5;
+  if(days<=90) return 3;
+  if(days<=180) return 2;
+  return 1;
+}
+function scoreStage(p){
+  const s=getStageStr(p);
+  if(s.includes('hot')) return 22;
+  if(s.includes('new')) return 15;
+  if(s.includes('warm')) return 17;
+  if(s.includes('active')) return 13;
+  if(s.includes('nurture')) return 9;
+  if(s.includes('watch')) return 8;
+  if(s.includes('future')||s.includes('long')) return 6;
+  if(s.includes('cold')||s.includes('inactive')) return 4;
+  if(s.includes('dead')||s.includes('lost')) return 1;
+  return 11;
+}
+function scoreSource(p){
+  const src=(p.source||p.leadSource||p.sourceUrl||'').toLowerCase();
+  if(!src||src.includes('unknown')||src.includes('none')) return 7;
+  if(src.includes('referral')||src.includes('sphere')||src.includes('past client')||src.includes('repeat')||src.includes('friend')||src.includes('family')) return 20;
+  if(src.includes('open house')||src.includes('sign call')||src.includes('walk')||src.includes('door knock')||src.includes('open')) return 19;
+  if(src.includes('website')||src.includes('web')||src.includes('direct')||src.includes('organic')||src.includes('google')) return 18;
+  if(src.includes('zillow')||src.includes('realtor')||src.includes('homes.com')||src.includes('trulia')||src.includes('redfin')) return 11;
+  if(src.includes('facebook')||src.includes('instagram')||src.includes('social')||src.includes('paid')||src.includes('ads')) return 8;
+  if(src.includes('cold')||src.includes('list')||src.includes('mailer')||src.includes('import')) return 4;
+  return 10;
+}
+function scoreEngagement(p){
+  const actDays=daysAgo(p.lastActivity), contDays=daysAgo(p.lastContacted);
+  const bonus=(actDays!==null&&contDays!==null&&actDays<contDays)?3:0;
+  let pts=4;
+  if(actDays===null) pts=4;
+  else if(actDays<=1) pts=15;
+  else if(actDays<=3) pts=13;
+  else if(actDays<=7) pts=11;
+  else if(actDays<=14) pts=8;
+  else if(actDays<=30) pts=6;
+  else if(actDays<=60) pts=4;
+  else pts=2;
+  return Math.min(15,pts+bonus);
+}
+function scoreFUB(p){
+  const raw=getFUBScore(p);
+  if(raw===0) return 3;
+  const norm=raw>10?raw/100:raw/10;
+  return Math.round(Math.min(norm,1)*8);
+}
+function scoreLeadAge(p){
+  const days=daysAgo(p.created);
+  if(days===null) return 2;
+  if(days<=90) return 3; if(days<=180) return 2; if(days<=730) return 1;
+  return 1;
+}
+function scorePricePoint(p){
+  const price=getPrice(p);
+  if(price<=0) return 1;
+  if(price>=1000000) return 2; if(price>=700000) return 2; if(price>=400000) return 1;
+  return 1;
+}
+function calcScore(p){
+  const sc={
+    urgency:scoreUrgency(p), stagePts:scoreStage(p), sourcePts:scoreSource(p),
+    engagement:scoreEngagement(p), fubScore:scoreFUB(p), leadAge:scoreLeadAge(p), pricePts:scorePricePoint(p)
+  };
+  sc.total=Math.min(100,Math.round(sc.urgency+sc.stagePts+sc.sourcePts+sc.engagement+sc.fubScore+sc.leadAge+sc.pricePts));
+  return sc;
+}
+function priorityTier(s){if(s>=78)return'critical';if(s>=55)return'high';if(s>=32)return'medium';return'normal';}
+function sbColor(t){return{critical:'var(--wine)',high:'var(--ember)',medium:'var(--gold)',normal:'var(--sage)'}[t]||'var(--sage)';}
+function sbClass(t){return{critical:'sb-critical',high:'sb-high',medium:'sb-medium',normal:'sb-normal'}[t]||'';}
+function tierLabel(t){return{critical:'🔴 Critical',high:'🟠 High',medium:'🟡 Medium',normal:'Normal'}[t]||'Normal';}
+
+function callReason(p,sc){
+  const reasons=[];
+  const days=daysAgo(p.lastContacted)??daysAgo(p.lastActivity);
+  const actDays=daysAgo(p.lastActivity), contDays=daysAgo(p.lastContacted);
+  const s=getStageStr(p);
+  if(days===null) reasons.push('Never contacted — call today');
+  else if(days>=3&&days<=5) reasons.push(`${days}d — at your cold threshold`);
+  else if(days===2) reasons.push('2d — call tomorrow');
+  else if(days>=6&&days<=7) reasons.push(`${days}d — just past window`);
+  else if(days>=8&&days<=14) reasons.push(`${days}d — cooling, re-engage`);
+  else if(days>14&&days<=30) reasons.push(`${days}d — re-introduction needed`);
+  else if(days>30) reasons.push(`${Math.floor(days/30)}mo — long nurture`);
+  else if(days<=1) reasons.push('Contacted recently — follow up soon');
+  if(actDays!==null&&contDays!==null&&actDays<contDays) reasons.push('Active since last contact');
+  else if(actDays!==null&&actDays<=1) reasons.push('Active today');
+  else if(actDays!==null&&actDays<=3) reasons.push('Active this week');
+  if(s.includes('hot')) reasons.push('Hot lead');
+  else if(s.includes('new')) reasons.push('New — call within 24h');
+  if(sc.sourcePts>=18) reasons.push('Your top source');
+  return reasons.slice(0,2).join(' · ')||'Due for follow-up';
+}
+
+/* ═══════════════════════════════════════════
+   FETCH + LOAD
+═══════════════════════════════════════════ */
+async function fetchAll(){
+  const res=await fetch(`${BASE}/people?limit=500&offset=0&sort=-leadScore&status=active`,
+    {headers:{'Authorization':AUTH,'Content-Type':'application/json'}});
+  if(!res.ok){const b=await res.text();throw new Error(`HTTP ${res.status}: ${b.slice(0,200)}`);}
+  return res.json();
+}
+
+async function loadLeads(force=false){
+  const today=todayKey();
+  const cached=JSON.parse(localStorage.getItem('fub_cache_v4')||'null');
+  const lastDay=localStorage.getItem('fub_cache_date')||'';
+
+  if(!force&&lastDay===today&&cached){
+    lists=cached;
+    renderAll(); setAllStatuses('Loaded from cache · click Refresh to re-fetch'); return;
+  }
+
+  const btn=document.getElementById('refresh-btn'), icon=document.getElementById('ri');
+  btn.disabled=true; icon.style.animation='spin 1s linear infinite';
+  ['buyers','sellers','ref','vendors'].forEach(pg=>{
+    document.getElementById(`list-${pg}`).innerHTML='<div class="skel"></div>'.repeat(5);
+    document.getElementById(`err-${pg}`).innerHTML='';
+  });
+
+  try {
+    const data=await fetchAll();
+    const people=data.people||[];
+
+    /* ── Step 1: base filters ── */
+    // Must have phone, not vendor/agent (except vendor page), contactable
+    const EXCL_TAG='closed buyer-other agent';
+
+    const withPhone=people.filter(p=>p.phones?.length>0&&p.phones[0]?.value);
+
+    const eligible=withPhone.filter(p=>{
+      const tags=getAllTags(p);
+      // Exclude "closed buyer-other agent" tag
+      if(tags.includes(EXCL_TAG)) return false;
+      // Exclude actual agents (not vendors)
+      const s=getStageStr(p);
+      if(s==='agent'||tags.includes('agent')) return false;
+      return true;
+    });
+
+    /* ── Step 2: score everyone ── */
+    const scored=eligible.map(p=>{
+      const sc=calcScore(p);
+      return {...p,_sc:sc,_priority:sc.total,_local:isLocal(p)};
+    });
+    scored.sort((a,b)=>b._priority-a._priority);
+
+    /* ── Step 3: BUYERS page ──
+       Buyer + local + price $400k+ + 0-7 days + <3 calls
+       If <20 qualify, fill from next-best buyers (removing 0-7 day filter) */
+    const allBuyers=scored.filter(p=>isBuyer(p)&&p._local&&passesPrice(p)&&!isVendor(p));
+    const strictBuyers=allBuyers.filter(passesUrgencyFilter);
+    const fillBuyers=allBuyers.filter(p=>!passesUrgencyFilter(p));
+    lists.buyers=[...strictBuyers,...fillBuyers].slice(0,20);
+
+    /* ── Step 4: SELLERS page ──
+       Seller + local + price $400k+ + 0-7 days + <3 calls
+       Same fill logic */
+    const allSellers=scored.filter(p=>isSeller(p)&&p._local&&passesPrice(p)&&!isVendor(p));
+    const strictSellers=allSellers.filter(passesUrgencyFilter);
+    const fillSellers=allSellers.filter(p=>!passesUrgencyFilter(p));
+    lists.sellers=[...strictSellers,...fillSellers].slice(0,20);
+
+    /* ── Step 5: REFERRAL page ──
+       Not local OR (no buyer/seller/vendor tag and out-of-area)
+       No price or call count filter — longer nurture window */
+    lists.ref=scored.filter(p=>!p._local&&!isVendor(p)).slice(0,20);
+
+    /* ── Step 6: VENDORS page ──
+       Stage = vendor + not contacted in last 30 days
+       Sorted by longest silence first */
+    const vendors=eligible.filter(p=>isVendor(p)).map(p=>{
+      const days=daysAgo(p.lastContacted)??daysAgo(p.lastActivity);
+      return {...p,_daysSince:days};
+    }).filter(p=>p._daysSince===null||p._daysSince>=30);
+    vendors.sort((a,b)=>{
+      const da=a._daysSince??9999, db=b._daysSince??9999;
+      return db-da; // longest silence first
+    });
+    lists.vendors=vendors.slice(0,20);
+
+    // ── VENDOR DEBUG: log what stage/tag values exist in the full dataset ──
+    const allStages=[...new Set(eligible.map(p=>(p.stage||p.leadStatus||p.type||'(none)').trim()))].sort();
+    const vendorCandidates=eligible.filter(p=>isVendor(p));
+    const vendorUnder30=vendorCandidates.filter(p=>{
+      const d=daysAgo(p.lastContacted)??daysAgo(p.lastActivity);
+      return d!==null&&d<30;
+    });
+    console.group('🔑 Vendor Debug');
+    console.log('All stage values in your FUB:', allStages);
+    console.log('Total vendor candidates (any vendor stage/tag):', vendorCandidates.length);
+    console.log('Vendor candidates excluded (contacted <30 days):', vendorUnder30.length);
+    console.log('Vendors shown on page:', lists.vendors.length);
+    if(vendorCandidates.length===0){
+      console.warn('⚠️ No leads found with "vendor" in stage or tags.');
+      console.warn('Check the stage values above — your vendors may use a different stage name.');
+      console.warn('Sample of all leads (first 5):', eligible.slice(0,5).map(p=>({name:`${p.firstName} ${p.lastName}`,stage:p.stage,leadStatus:p.leadStatus,type:p.type,tags:getAllTags(p).slice(0,3)})));
+    }
+    console.groupEnd();
+
+    // Show debug info on vendor page
+    const vendorDebugEl=document.getElementById('vendor-debug');
+    if(vendorDebugEl){
+      if(vendorCandidates.length===0){
+        vendorDebugEl.innerHTML=`<div class="error-box" style="background:var(--gold-light);border-color:rgba(184,134,11,.3);color:var(--gold)">
+          <strong>⚠️ No vendor-stage leads found.</strong><br>
+          The app looked for leads with stage containing "vendor" or a "vendor" tag, but found none.<br><br>
+          <strong>All stage values in your FUB (${allStages.length} unique):</strong><br>
+          <span style="font-family:'DM Mono',monospace;font-size:11px">${allStages.map(s=>`"${s}"`).join(', ')}</span><br><br>
+          Check the list above — your vendor stage may have a different name. Open the browser console (F12) for full details.
+        </div>`;
+      } else if(lists.vendors.length===0){
+        vendorDebugEl.innerHTML=`<div class="error-box" style="background:var(--gold-light);border-color:rgba(184,134,11,.3);color:var(--gold)">
+          <strong>ℹ️ Found ${vendorCandidates.length} vendor lead${vendorCandidates.length!==1?'s':''}, but all were contacted within the last 30 days.</strong><br>
+          The vendor page only shows vendors not contacted in 30+ days. ${vendorUnder30.length} vendor${vendorUnder30.length!==1?'s are':' is'} excluded because they were recently contacted.
+        </div>`;
+      } else {
+        vendorDebugEl.innerHTML='';
+      }
+    }
+
+    // Cache
+    localStorage.setItem('fub_cache_v4',JSON.stringify(lists));
+    localStorage.setItem('fub_cache_date',today);
+
+    const now=new Date(), t=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    const msg=`Refreshed at ${t} · ${people.length} total leads · ${lists.buyers.length} buyers, ${lists.sellers.length} sellers, ${lists.ref.length} referrals, ${lists.vendors.length} vendors`;
+    setAllStatuses(msg);
+    renderAll();
+
+  } catch(err){
+    ['buyers','sellers','ref','vendors'].forEach(pg=>{
+      document.getElementById(`err-${pg}`).innerHTML=`<div class="error-box"><strong>Could not load leads.</strong><br>${esc(err.message)}<br><br>Open this file by double-clicking it. Verify your API key is correct.</div>`;
+      document.getElementById(`list-${pg}`).innerHTML='<div class="empty-state"><div class="empty-icon">🏡</div><p>No data loaded — see error above.</p></div>';
+    });
+  }
+
+  btn.disabled=false; icon.style.animation='';
+}
+
+function setAllStatuses(msg){
+  const date=heroDate();
+  ['buyers','sellers','ref','vendors'].forEach(pg=>{
+    const el=document.getElementById(`status-${pg}`);
+    if(el) el.textContent=`${date} · ${msg}`;
+  });
+}
+
+/* ═══════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════ */
+function updateStats(){
+  const bc=getCalled('buyers'), sc=getCalled('sellers'), rc=getCalled('ref'), vc=getCalled('vendors');
+
+  // Buyers
+  const bl=lists.buyers;
+  document.getElementById('bs-total').textContent=bl.length;
+  document.getElementById('bs-never').textContent=bl.filter(p=>!p.lastContacted&&!p.lastActivity).length;
+  document.getElementById('bs-urgent').textContent=bl.filter(p=>{const d=daysAgo(p.lastContacted??p.lastActivity);return d===null||d<=5;}).length;
+  document.getElementById('bs-hot').textContent=bl.filter(p=>['hot','warm'].includes(stageLabel(p))).length;
+  document.getElementById('bs-called').textContent=bc.length;
+  document.getElementById('cnt-buyers').textContent=bl.length;
+
+  // Sellers
+  const sl=lists.sellers;
+  document.getElementById('ss-total').textContent=sl.length;
+  document.getElementById('ss-never').textContent=sl.filter(p=>!p.lastContacted&&!p.lastActivity).length;
+  document.getElementById('ss-urgent').textContent=sl.filter(p=>{const d=daysAgo(p.lastContacted??p.lastActivity);return d===null||d<=5;}).length;
+  document.getElementById('ss-hot').textContent=sl.filter(p=>['hot','warm'].includes(stageLabel(p))).length;
+  document.getElementById('ss-called').textContent=sc.length;
+  document.getElementById('cnt-sellers').textContent=sl.length;
+
+  // Referrals
+  const rl=lists.ref;
+  document.getElementById('rs-total').textContent=rl.length;
+  document.getElementById('rs-never').textContent=rl.filter(p=>!p.lastContacted&&!p.lastActivity).length;
+  document.getElementById('rs-overdue').textContent=rl.filter(p=>{const d=daysAgo(p.lastContacted??p.lastActivity);return d!==null&&d>=30;}).length;
+  document.getElementById('rs-refsrc').textContent=rl.filter(isReferralSrc).length;
+  document.getElementById('rs-called').textContent=rc.length;
+  document.getElementById('cnt-ref').textContent=rl.length;
+
+  // Vendors
+  const vl=lists.vendors;
+  document.getElementById('vs-total').textContent=vl.length;
+  document.getElementById('vs-never').textContent=vl.filter(p=>p._daysSince===null).length;
+  document.getElementById('vs-old').textContent=vl.filter(p=>p._daysSince===null||p._daysSince>=90).length;
+  const daysArr=vl.map(p=>p._daysSince??0).filter(d=>d>0);
+  document.getElementById('vs-avg').textContent=daysArr.length?Math.round(daysArr.reduce((a,b)=>a+b,0)/daysArr.length)+'d':'—';
+  document.getElementById('vs-called').textContent=vc.length;
+  document.getElementById('cnt-vendors').textContent=vl.length;
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function renderAll(){
+  updateStats();
+  ['buyers','sellers','ref','vendors'].forEach(renderList);
+}
+
+function renderList(page){
+  const cont=document.getElementById(`list-${page}`);
+  const leads=lists[page]||[];
+  const called=getCalled(page);
+  const notes=getNotes();
+  const q=(document.getElementById(`search-${page}`)?.value||'').toLowerCase().trim();
+  const f=filters[page];
+  const isVendorPage=(page==='vendors');
+
+  let filtered=[...leads];
+
+  // Filters
+  if(f==='never') filtered=filtered.filter(p=>!p.lastContacted&&!p.lastActivity);
+  else if(f==='urgent') filtered=filtered.filter(p=>{const d=daysAgo(p.lastContacted??p.lastActivity);return d===null||d<=5;});
+  else if(f==='overdue') filtered=filtered.filter(p=>{const d=daysAgo(p.lastContacted??p.lastActivity);return d!==null&&d>=30;});
+  else if(f==='hot') filtered=filtered.filter(p=>stageLabel(p)==='hot');
+  else if(f==='warm') filtered=filtered.filter(p=>stageLabel(p)==='warm');
+  else if(f==='refsrc') filtered=filtered.filter(isReferralSrc);
+  else if(f==='90days') filtered=filtered.filter(p=>p._daysSince===null||p._daysSince>=90);
+  else if(f==='uncalled') filtered=filtered.filter(p=>!called.includes(String(p.id)));
+
+  if(q) filtered=filtered.filter(p=>{
+    const s=[p.firstName,p.lastName,p.name,p.city,p.phones?.[0]?.value,p.emails?.[0]?.value,p.source].filter(Boolean).join(' ').toLowerCase();
+    return s.includes(q);
+  });
+
+  if(!filtered.length){
+    cont.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><p>No leads match this filter.</p></div>';
+    return;
+  }
+
+  const maxScore=Math.max(...leads.map(p=>isVendorPage?(p._daysSince||0):(p._priority||0)),1);
+
+  cont.innerHTML=filtered.map((p)=>{
+    const id=String(p.id);
+    const rank=leads.indexOf(p)+1;
+    const name=[p.firstName,p.lastName].filter(Boolean).join(' ')||p.name||'Unknown';
+    const phone=p.phones?.[0]?.value||'';
+    const email=p.emails?.[0]?.value||'';
+    const sl=stageLabel(p);
+    const lc=fmtDate(p.lastContacted||p.lastActivity);
+    const days=daysAgo(p.lastContacted||p.lastActivity);
+    const source=p.source||p.leadSource||'';
+    const loc=displayLoc(p);
+    const isCalled=called.includes(id);
+    const sc=p._sc||calcScore(p);
+    const priority=isVendorPage?(p._daysSince||0):(p._priority||0);
+    const tier=isVendorPage?(p._daysSince>=90?'critical':p._daysSince>=60?'high':p._daysSince>=30?'medium':'normal'):priorityTier(priority);
+    const pct=isVendorPage?Math.min(100,Math.round((p._daysSince||0)/365*100)):Math.round((priority/100)*100);
+    const calls=getCallCount(p);
+    const price=getPrice(p);
+    const fubUrl=`https://app.followupboss.com/2/people/${id}`;
+    const note=notes[id]||'';
+    const reason=isVendorPage?`${p._daysSince===null?'Never contacted':`${p._daysSince}d since last contact`}`:callReason(p,sc);
+
+    let contactHtml='';
+    if(!lc) contactHtml='<span class="never-tag">Never contacted</span>';
+    else if(days!==null&&days>=30) contactHtml=`<span class="overdue-tag">${lc}</span>`;
+    else contactHtml=`<span>${lc}</span>`;
+
+    const scoreDisplay=isVendorPage
+      ?`<div class="score-big">${p._daysSince===null?'Never':p._daysSince+'d'}</div>`
+      :`<div style="display:flex;align-items:baseline;justify-content:flex-end;gap:2px"><div class="score-big">${priority}</div><div class="score-denom">/100</div></div>`;
+
+    // Buyer/seller/referral/vendor badge
+    const typeBadge=isVendorPage?'<span class="badge b-vendor">vendor</span>':
+      isBuyer(p)?'<span class="badge b-buyer">buyer</span>':
+      isSeller(p)?'<span class="badge b-seller">seller</span>':'';
+
+    return `
+<div class="card p-${tier}${isCalled?' called':''}" id="card-${page}-${id}">
+  <div class="card-row" onclick="toggleDetail('${page}','${id}')">
+    <div class="rank-col">
+      <div class="rank-num">#${rank}</div>
+      <div class="tier-pill tp-${tier}">${tierLabel(tier)}</div>
+    </div>
+    <div>
+      <div class="lead-name">${esc(name)}</div>
+      <div class="lead-meta">
+        ${typeBadge}
+        <span class="badge b-${sl}">${sl}</span>
+        ${loc?`<span class="meta-txt">${esc(loc)}</span>`:''}
+        ${phone?`<span class="meta-txt">${esc(phone)}</span>`:''}
+        ${calls>0?`<span class="call-count-badge">${calls} call${calls!==1?'s':''}</span>`:''}
+        ${isCalled?'<span class="called-badge">✓ Called</span>':''}
+      </div>
+      <div class="lead-meta" style="margin-top:2px"><span class="reason-txt">${esc(reason)}</span></div>
+    </div>
+    <div class="contact-col">${contactHtml}</div>
+    <div class="score-col">
+      ${scoreDisplay}
+      <div class="sbar-bg"><div class="sbar-fg ${sbClass(tier)}" style="width:${pct}%"></div></div>
+    </div>
+    <div class="acts-col" onclick="event.stopPropagation()">
+      ${phone?`<a class="act act-call" href="tel:${esc(phone.replace(/\D/g,''))}">📞 Call</a>`:''}
+      ${email?`<a class="act act-email" href="mailto:${esc(email)}">✉️ Email</a>`:''}
+      <a class="act" href="${fubUrl}" target="_blank">FUB ↗</a>
+    </div>
+  </div>
+  <div class="detail" id="detail-${page}-${id}">
+    <div class="detail-cols">
+      <div class="detail-block">
+        <h5>Contact info</h5>
+        ${phone?`<div class="drow"><span class="dkey">Phone</span><span class="dval"><a href="tel:${esc(phone.replace(/\D/g,''))}">${esc(phone)}</a></span></div>`:''}
+        ${email?`<div class="drow"><span class="dkey">Email</span><span class="dval"><a href="mailto:${esc(email)}">${esc(email)}</a></span></div>`:''}
+        <div class="drow"><span class="dkey">Location</span><span class="dval">${esc(loc||'—')}</span></div>
+        <div class="drow"><span class="dkey">Source</span><span class="dval">${esc(source||'—')}</span></div>
+        <div class="drow"><span class="dkey">Stage</span><span class="dval">${esc(sl)}</span></div>
+        <div class="drow"><span class="dkey">Price range</span><span class="dval">${price>0?'$'+price.toLocaleString():'Unknown'}</span></div>
+        <div class="drow"><span class="dkey">Calls logged</span><span class="dval">${calls}</span></div>
+      </div>
+      <div class="detail-block">
+        <h5>Activity</h5>
+        <div class="drow"><span class="dkey">Last contacted</span><span class="dval">${esc(fmtDate(p.lastContacted)||'Never')}</span></div>
+        <div class="drow"><span class="dkey">Last activity</span><span class="dval">${esc(fmtDate(p.lastActivity)||'—')}</span></div>
+        <div class="drow"><span class="dkey">Created</span><span class="dval">${esc(fmtDate(p.created)||'—')}</span></div>
+        <div class="drow"><span class="dkey">Assigned to</span><span class="dval">${esc(p.assignedTo||'—')}</span></div>
+        <div class="drow"><span class="dkey">FUB score</span><span class="dval">${getFUBScore(p)||'—'}</span></div>
+      </div>
+      <div class="detail-block">
+        ${isVendorPage?`<h5>Vendor contact status</h5>
+        <div class="drow"><span class="dkey">Days since contact</span><span class="dval" style="color:var(--wine);font-weight:700">${p._daysSince===null?'Never':p._daysSince+'d'}</span></div>
+        <div class="drow"><span class="dkey">Priority</span><span class="dval">${esc(tierLabel(tier))}</span></div>`
+        :`<h5>Why rank #${rank}? (${priority}/100)</h5>
+        <div style="background:var(--cream2);border-radius:6px;padding:7px 10px;margin-bottom:10px;font-size:11px;color:var(--ink2);font-style:italic">${esc(reason)}</div>
+        <div class="sbk-row"><span class="sbk-label">Follow-up urgency</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.urgency||0)/30*100)}%;background:var(--wine)"></div></div><span class="sbk-pts">${sc.urgency||0}/30</span></div>
+        <div class="sbk-row"><span class="sbk-label">Stage / intent</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.stagePts||0)/22*100)}%;background:var(--ember)"></div></div><span class="sbk-pts">${sc.stagePts||0}/22</span></div>
+        <div class="sbk-row"><span class="sbk-label">Source quality</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.sourcePts||0)/20*100)}%;background:var(--gold)"></div></div><span class="sbk-pts">${sc.sourcePts||0}/20</span></div>
+        <div class="sbk-row"><span class="sbk-label">Recent engagement</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.engagement||0)/15*100)}%;background:var(--sage)"></div></div><span class="sbk-pts">${sc.engagement||0}/15</span></div>
+        <div class="sbk-row"><span class="sbk-label">FUB lead score</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.fubScore||0)/8*100)}%;background:var(--sky)"></div></div><span class="sbk-pts">${sc.fubScore||0}/8</span></div>
+        <div class="sbk-row"><span class="sbk-label">Lead freshness</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.leadAge||0)/3*100)}%;background:var(--ink3)"></div></div><span class="sbk-pts">${sc.leadAge||0}/3</span></div>
+        <div class="sbk-row"><span class="sbk-label">Price point</span><div class="sbk-bg"><div class="sbk-fg" style="width:${Math.round((sc.pricePts||0)/2*100)}%;background:var(--gold)"></div></div><span class="sbk-pts">${sc.pricePts||0}/2</span></div>`}
+      </div>
+    </div>
+    <div class="detail-acts">
+      ${phone?`<a class="btn btn-sm" style="background:var(--sage-light);color:var(--sage);border-color:rgba(61,107,79,.2)" href="tel:${esc(phone.replace(/\D/g,''))}">📞 Call ${esc(phone)}</a>`:''}
+      ${email?`<a class="btn btn-sm" style="background:var(--sky-light);color:var(--sky);border-color:rgba(31,91,138,.18)" href="mailto:${esc(email)}">✉️ Email</a>`:''}
+      <button class="btn btn-sm" onclick="markCalled('${page}','${id}','${esc(name)}')">✓ Mark called</button>
+      <button class="btn btn-sm" onclick="toggleNote('${page}','${id}')">📝 Note</button>
+      <a class="btn btn-sm" href="${fubUrl}" target="_blank">Open in FUB ↗</a>
+      ${isCalled?`<button class="btn btn-sm" style="color:var(--wine)" onclick="unmarkCalled('${page}','${id}','${esc(name)}')">↩ Undo</button>`:''}
+    </div>
+    <div class="note-wrap${note?' open':''}" id="note-${page}-${id}">
+      <textarea placeholder="Call notes… (auto-saved)" oninput="saveNote('${id}',this.value)">${esc(note)}</textarea>
+    </div>
+  </div>
+</div>`; }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   INTERACTIONS
+═══════════════════════════════════════════ */
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`page-${tab}`).classList.add('active');
+}
+function setFilter(el,page,f){
+  el.closest('.controls').querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active'); filters[page]=f; renderList(page);
+}
+function toggleDetail(page,id){document.getElementById(`detail-${page}-${id}`).classList.toggle('open');}
+function markCalled(page,id,name){
+  const c=getCalled(page); if(!c.includes(id)){c.push(id);localStorage.setItem(`fub_called_${page}_${todayKey()}`,JSON.stringify(c));}
+  updateStats(); renderList(page); toast(`✓ Marked ${name} as called`);
+}
+function unmarkCalled(page,id,name){
+  const c=getCalled(page).filter(x=>x!==id);
+  localStorage.setItem(`fub_called_${page}_${todayKey()}`,JSON.stringify(c));
+  updateStats(); renderList(page); toast(`↩ Unmarked ${name}`);
+}
+function toggleNote(page,id){document.getElementById(`note-${page}-${id}`).classList.toggle('open');}
+function saveNote(id,val){const n=getNotes();n[id]=val;localStorage.setItem('fub_notes',JSON.stringify(n));}
+function togglePanel(page){
+  const open=!panels[page]; panels[page]=open;
+  document.getElementById(`panel-body-${page}`)?.classList.toggle('open',open);
+  document.getElementById(`panel-hdr-${page}`)?.classList.toggle('open',open);
+  const arrow=document.getElementById(`panel-arrow-${page}`);
+  if(arrow) arrow.textContent=open?'▾ Hide':'▸ Show';
+}
+
+/* ═══════════════════════════════════════════
+   EXPORT CSV
+═══════════════════════════════════════════ */
+function exportCSV(page){
+  const leads=lists[page]||[];
+  if(!leads.length){toast('No leads to export');return;}
+  const notes=getNotes(), called=getCalled(page);
+  const rows=[['Rank','Name','Phone','Email','Location','Stage','Score','FUB Score','Calls Logged','Last Contacted','Source','Price','Called Today','Notes']];
+  leads.forEach((p,i)=>{
+    const name=[p.firstName,p.lastName].filter(Boolean).join(' ')||p.name||'';
+    rows.push([i+1,name,p.phones?.[0]?.value||'',p.emails?.[0]?.value||'',displayLoc(p),stageLabel(p),
+      p._priority||0,getFUBScore(p),getCallCount(p),fmtDate(p.lastContacted||p.lastActivity)||'Never',
+      p.source||'',getPrice(p)||'',called.includes(String(p.id))?'Yes':'No',
+      (notes[String(p.id)]||'').replace(/\n/g,' ')]);
+  });
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download=`${page}-leads-${todayKey()}.csv`;
+  a.click(); toast('CSV exported!');
+}
+
+/* ── INIT ── */
+const s=document.createElement('style');
+s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(s);
+loadLeads();
+</script>
+</body>
+</html>
